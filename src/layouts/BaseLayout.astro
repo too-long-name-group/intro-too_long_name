@@ -36,12 +36,15 @@ const { title = SITE_TITLE_DEFAULT } = Astro.props;
           >
             too_long_name
           </h1>
-          <ul id="tags">
-            <li class="inline-block"><Tag text="Furry" /></li>
-            <li class="inline-block"><Tag text="Developer" /></li>
-            <li class="inline-block"><Tag text="Gamer" /></li>
-            <li class="inline-block"><Tag text="🏳️‍🌈" /></li>
-            <li class="inline-block">
+          <ul
+            id="tags"
+            class="flex flex-wrap justify-center gap-x-3 gap-y-1 sm:gap-x-0 md:justify-start"
+          >
+            <li><Tag text="Furry" /></li>
+            <li><Tag text="Developer" /></li>
+            <li><Tag text="Gamer" /></li>
+            <li><Tag text="🏳️‍🌈" /></li>
+            <li class="max-sm:basis-full">
               <Tag text="And more ……" last topic={false} />
             </li>
           </ul>

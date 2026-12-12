@@ -9,7 +9,7 @@ const { text, href, last = false, topic = true } = Astro.props;
 ---
 
 <div
-  class="text-secondary-500 text-base md:text-base lg:text-2xl"
+  class="text-secondary-500 text-base md:text-xl lg:text-2xl"
   class:list={[{ "before:content-['#']": topic }]}
 >
   {
@@ -24,5 +24,14 @@ const { text, href, last = false, topic = true } = Astro.props;
     )
   }
 
-  {!last && <span class="mx-2">/</span>}
+  {
+    !last && (
+      <span
+        class="mx-2 hidden sm:inline md:max-[50rem]:mx-1"
+        aria-hidden="true"
+      >
+        /
+      </span>
+    )
+  }
 </div>
