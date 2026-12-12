@@ -1,11 +1,13 @@
 ---
 import { Picture } from "astro:assets";
 
+import { NAME } from "../consts";
+
 import AvatarImage from "../assets/image/avatar.png";
 ---
 
 <Picture
-  alt="too_long_name 的头像"
+  alt={`${NAME} 的头像`}
   formats={["avif", "webp"]}
   widths={[160, 192, 256, 320, 384, 512, 800]}
   sizes="(min-width: 64rem) 16rem, (min-width: 48rem) 12rem, 10rem"

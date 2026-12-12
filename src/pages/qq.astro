@@ -3,12 +3,16 @@ import "../styles/global.css";
 
 import { Picture } from "astro:assets";
 
+import { NAME } from "../consts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 import QRCode from "../assets/image/qq-qrcode-small-transparent.png";
 ---
 
-<BaseLayout>
+<BaseLayout
+  title={`添加 ${NAME} 为 QQ 好友`}
+  description={`扫描二维码或打开 QQ，添加 ${NAME} 为好友。`}
+>
   <div
     class="flex flex-col-reverse items-center justify-around gap-4 md:flex-row"
   >

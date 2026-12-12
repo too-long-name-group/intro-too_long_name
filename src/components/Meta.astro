@@ -1,30 +1,37 @@
 ---
-import { NAME, SITE_DESCRIPTION } from "../consts";
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+import { NAME, SITE_DESCRIPTION, SITE_TITLE_DEFAULT } from "../consts";
 
 import Avatar from "../assets/image/avatar.png";
----
 
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content={SITE_DESCRIPTION} />
+const { title, description = SITE_DESCRIPTION } = Astro.props;
+const shareTitle = title ?? `@${NAME}`;
+const shareImage = new URL(Avatar.src, Astro.url);
+---
 
 <!-- Global Metadata -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title ?? SITE_TITLE_DEFAULT}</title>
+<meta name="description" content={description} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />
-<meta property="og:title" content={"@" + NAME} />
-<meta property="og:description" content={SITE_DESCRIPTION} />
-<meta property="og:image" content={new URL(Avatar.src, Astro.url)} />
+<meta property="og:title" content={shareTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={shareImage} />
 <meta property="og:image:alt" content={NAME + " avatar"} />
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={"@" + NAME} />
-<meta property="twitter:description" content={SITE_DESCRIPTION} />
-<meta property="twitter:image" content={new URL(Avatar.src, Astro.url)} />
-<meta property="twitter:image:alt" content={NAME + " avatar"} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={Astro.url} />
+<meta name="twitter:title" content={shareTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={shareImage} />
+<meta name="twitter:image:alt" content={NAME + " avatar"} />

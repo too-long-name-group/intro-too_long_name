@@ -1,24 +1,20 @@
 ---
-interface Props {
-  title?: string;
-}
+import type { ComponentProps } from "astro/types";
 
-import { SITE_TITLE_DEFAULT } from "../consts";
+import { NAME } from "../consts";
 
 import Avatar from "../components/Avatar.astro";
 import Background from "../components/Background.astro";
 import Meta from "../components/Meta.astro";
 import Tag from "../components/Tag.astro";
 
-const { title = SITE_TITLE_DEFAULT } = Astro.props;
+type Props = ComponentProps<typeof Meta>;
 ---
 
 <!doctype html>
 <html lang="zh-Hans">
   <head>
-    <title>{title}</title>
-
-    <Meta />
+    <Meta {...Astro.props} />
   </head>
   <body class="bg-primary-500">
     <main
@@ -34,7 +30,7 @@ const { title = SITE_TITLE_DEFAULT } = Astro.props;
             id="name"
             class="text-quaternary-500 text-4xl md:text-6xl lg:text-7xl xl:text-8xl"
           >
-            too_long_name
+            {NAME}
           </h1>
           <ul
             id="tags"
