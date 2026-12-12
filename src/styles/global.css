@@ -10,4 +10,7 @@
   --color-secondary-500: #e8d5b7;
   --color-tertiary-500: #fc3a52;
   --color-quaternary-500: #f9b248;
+
+  /* Scale from 12px to 32px as the viewport height grows from 640px to 720px. */
+  --spacing-section: clamp(0.75rem, 25dvh - 9.25rem, 2rem);
 }

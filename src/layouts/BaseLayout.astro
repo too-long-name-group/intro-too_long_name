@@ -22,7 +22,7 @@ const { title = SITE_TITLE_DEFAULT } = Astro.props;
   </head>
   <body class="bg-primary-500">
     <main
-      class="relative mx-auto flex min-h-dvh w-fit flex-col p-8 max-[22rem]:px-6 md:pt-16 lg:pt-32 xl:pt-48"
+      class="relative mx-auto flex min-h-dvh w-fit flex-col p-8 max-[22rem]:px-6 md:py-section md:before:max-h-8 md:before:grow lg:before:max-h-24 xl:before:max-h-40"
     >
       <div
         id="intro"
@@ -51,7 +51,7 @@ const { title = SITE_TITLE_DEFAULT } = Astro.props;
         </div>
       </div>
 
-      <hr class="border-secondary-500/50 my-8 w-full" />
+      <hr class="border-secondary-500/50 my-8 w-full md:my-section" />
 
       <slot />
     </main>
