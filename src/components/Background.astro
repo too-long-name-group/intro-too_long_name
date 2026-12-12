@@ -1,14 +1,58 @@
 ---
-import { Picture } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 
 import HorizonBackground from "../assets/image/background-horizon-4k.png";
-// import VerticalBackground from "../assets/image/background-vertical.png";
+
+// Keep the same centered crop as object-cover, without sending the sides to phones.
+const formats = ["avif", "webp"] as const;
+const sources = await Promise.all(
+  formats.map(async (format) => {
+    const portrait = await getImage({
+      src: HorizonBackground,
+      format,
+      width: 1620,
+      height: 2160,
+      fit: "cover",
+      widths: [540, 720, 1080, 1440, 1620],
+    });
+    const landscape = await getImage({
+      src: HorizonBackground,
+      format,
+      // The 2560px AVIF is larger than the original-size AVIF for this artwork.
+      widths:
+        format === "avif"
+          ? [960, 1280, 1600, 1920, 3840]
+          : [960, 1280, 1600, 1920, 2560, 3840],
+    });
+    return { type: `image/${format}`, portrait, landscape };
+  }),
+);
 ---
 
-<Picture
-  alt="背景图片"
-  formats={["avif", "webp"]}
-  loading="eager"
-  src={HorizonBackground}
-  class="fixed inset-0 -z-30 h-dvh w-full object-cover brightness-50"
-/>
+<picture>
+  {
+    sources.map(({ type, portrait, landscape }) => (
+      <>
+        <source
+          media="(max-aspect-ratio: 3/4)"
+          type={type}
+          srcset={portrait.srcSet.attribute}
+          sizes="75vh"
+        />
+        <source
+          type={type}
+          srcset={landscape.srcSet.attribute}
+          sizes="(min-aspect-ratio: 16/9) 100vw, calc(100vh * 16 / 9)"
+        />
+      </>
+    ))
+  }
+  <Image
+    alt="背景图片"
+    src={HorizonBackground}
+    format="png"
+    width={1920}
+    loading="eager"
+    class="fixed inset-0 -z-30 h-dvh w-full object-cover brightness-50"
+  />
+</picture>
